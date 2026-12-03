@@ -51,7 +51,7 @@ Este repositorio **no incluye** la aplicación completa ni el compilador de Ardu
 ### Paso 2: Descargar `AELE-Mod`
 - Podés descargar el ZIP desde GitHub (**Code → Download ZIP** y descomprimirlo) o clonar el repositorio:
   ```bash
-  git clone https://github.com/CocoCocoAlx/AELE-Mod.git
+  git clone https://github.com/vaniawer/AELE-Mod.git
   ```
 
 ### Paso 3: Copiar el parche encima de AelE 1.3.0
