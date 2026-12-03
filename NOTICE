@@ -1,0 +1,46 @@
+AELE-Mod — Parche de extensiones y mejoras para Arduino en la Escuela (v1.3.0)
+=============================================================================
+
+Este repositorio contiene módulos y modificaciones derivados no oficiales
+construidos sobre Arduino en la Escuela (AelE) versión 1.3.0.
+
+Créditos y avisos originales
+----------------------------
+- Arduino en la Escuela (AelE)
+  Copyright 2024 Arduino en la Escuela
+  Grupo de Educación en Programación, Lenguajes e Información (epli)
+  Departamento de Computación, Facultad de Ciencias Exactas y Naturales,
+  Universidad de Buenos Aires (DC-UBA)
+  Sitio oficial: https://aele.dc.uba.ar/
+  Licencia: Apache License, Version 2.0
+  Nota de distribución original: "Arduino en la Escuela (AelE) se distribuye
+  únicamente con propósitos educativos. No está autorizado su uso con fines
+  comerciales."
+
+- Ardublockly (base de servidor y arquitectura heredada)
+  Copyright (c) 2017 carlosperate (https://github.com/carlosperate/)
+  Licencia: Apache License, Version 2.0
+
+- Google Blockly
+  Licencia: Apache License, Version 2.0
+
+Resumen de archivos nuevos y modificados (Sección 4b de Apache License 2.0)
+---------------------------------------------------------------------------
+Archivos nuevos incorporados por AELE-Mod:
+  - src/blockly/media/FLAME.svg
+  - src/cliente_web/fix_search.js
+  - src/cliente_web/led_rgb.js
+  - src/cliente_web/sensores_extra.js
+  - src/cliente_web/lcd_shield.js
+
+Archivos de AelE 1.3.0 modificados por AELE-Mod:
+  - src/cliente_web/main.js
+  - src/servidor/toolbox.json
+  - src/wiki/es/html/manual/blocks/actuers.html
+  - src/wiki/es/html/manual/blocks/sensors.html
+  - src/wiki/es/html/manual/blocks/inyectorBlockly_actuers.js
+  - src/wiki/es/html/manual/blocks/inyectorBlockly_sensors.js
+  - src/wiki/en/html/manual/blocks/actuers.html
+  - src/wiki/en/html/manual/blocks/sensors.html
+  - src/wiki/en/html/manual/blocks/inyectorBlockly_actuers.js
+  - src/wiki/en/html/manual/blocks/inyectorBlockly_sensors.js

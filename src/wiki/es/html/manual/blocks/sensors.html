@@ -1,0 +1,874 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" >
+
+  <head>
+    <meta charset="utf-8" />
+    <script src="inyectorBlockly_sensors.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Bloques de sensores &#8212; Arduino en la Escuela</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/togglebutton.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'manual/blocks/sensors';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Buscar" href="../../search.html" />
+    <link rel="next" title="Bloques de actuadores" href="actuers.html" />
+    <link rel="prev" title="Bloques de variables" href="vars.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Buscar..."
+         aria-label="Buscar..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section"><div><select id="selector_idioma" onchange="cambiar_idioma();"><option value="en">English</option><option value="es" selected>Español</option></select><a style="margin-left:20px;" href="https://aele.dc.uba.ar/">aele.dc.uba.ar</a></div><script>function cambiar_idioma() {let hrefActual = location.href; let i = hrefActual.indexOf("/html/"); let pag = (i>0 ? hrefActual.substr(i) : ""); location.href=`/docs/${document.getElementById("selector_idioma").value}${pag}`}</script>
+        <div class="sidebar-primary-item">
+  
+
+<a class="navbar-brand logo" href="../../home.html">
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Logo image"/>
+    <script>document.write(`<img src="../../_static/logo.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../home/init.html">Inicio</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../home/intro.html">Introducción</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../home/blocks.html">Programación por bloques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../home/others.html">Comparación con herramientas similares</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../install/init.html">Instalación</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../init.html">Guía de uso</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../basis/init.html">Aprendiendo lo básico</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../basis/layout/init.html">Interfaz</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-4"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../basis/layout/views.html">Vistas</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="init.html">Bloques</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="values.html">Bloques de valores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.html">Bloques de control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pins.html">Bloques de pines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="oper.html">Bloques de operaciones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="procs.html">Bloques de procedimientos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="funcs.html">Bloques de funciones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vars.html">Bloques de variables</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Bloques de sensores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="actuers.html">Bloques de actuadores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comms.html">Bloques de comunicación</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debug.html">Bloques de debug</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../arduino/init.html">Arduino</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-6"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../arduino/boards.html">Placas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../arduino/connects.html">Conexiones</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../arduino/modules/init.html">Módulos</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-7"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../arduino/modules/sensors.html">Sensores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../arduino/modules/actuers.html">Actuadores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../arduino/modules/others.html">Otros</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../advance/init.html">Avanzado</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../faqs/init.html">FAQ y problemas comunes</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../faqs/runwindows.html">Problemas al ejecutar la aplicación en Windows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faqs/boardwindows.html">Problemas de comunicación con la placa Arduino en Windows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faqs/boardlinux.html">Problemas de comunicación con la placa Arduino en Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faqs/modules.html">Problemas con los módulos conectados a la placa Arduino</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../teachers/init.html">Guía para docentes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contacto/init.html">Contacto</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container" hidden></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Índice" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/didacticadelacomputacion/arduino-en-la-escuela" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Repositorio del proyecto"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repositorio</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/didacticadelacomputacion/arduino-en-la-escuela/issues/new?title=Issue%20on%20page%20%2Fmanual/blocks/sensors.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Sugerir idea o reportar error"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Aportar</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/manual/blocks/sensors.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo markdown"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Descargar en formato PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="Tema" aria-label="Tema" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
+  </button>
+`);
+</script>
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Buscar" aria-label="Buscar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Contenidos" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Bloques de sensores</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenidos </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distancia">Distancia</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-de-sonar">Configuración de Sonar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iluminacion">Iluminación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#movimiento">Movimiento</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obstaculo">Obstáculo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#codigo-ir">Código IR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linea">Línea</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sonido">Sonido</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#campo-magnetico">Campo Magnético</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fuego">Detector de Fuego</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#humedad-del-suelo">Humedad del Suelo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nivel-de-agua">Nivel de Agua</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lluvia">Lluvia</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calidad-del-aire">Calidad del Aire</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#concentracion-de-gases-en-el-aire">Concentración de Gases en el Aire</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#radiacion-uv">Radiación UV</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#temperatura">Temperatura</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#humedad">Humedad</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#presion-atmosferica">Presión Atmosférica</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#velocidad">Velocidad</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#angulo-de-inclinacion">Ángulo de Inclinación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nivel-de-inclinacion">Nivel de Inclinación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interruptor-tactil-presionado">Interruptor Táctil Presionado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#potenciometro">Potenciómetro</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boton-de-shield-lcd">Botón de Shield LCD</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posicion-de-joystick">Posición de Joystick</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interruptor-de-joystick-presionado">Interruptor de Joystick Presionado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-de-joystick">Configuración de Joystick</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tecla-de-teclado-presionada">Tecla de Teclado Presionada</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-de-teclado">Configuración de Teclado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identificador-de-tarjeta">Identificador de Tarjeta</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-de-lector-rfid">Configuración de Lector RFID</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fecha-y-hora">Fecha y Hora</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#puesta-en-hora-de-reloj">Puesta en Hora de Reloj</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-de-reloj">Configuración de Reloj</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="bloques-de-sensores">
+<h1>Bloques de sensores<a class="headerlink" href="#bloques-de-sensores" title="Enlace a este título">#</a></h1>
+<p>Los bloques de esta categoría permiten acceder a los datos medidos por los sensores Arduino.
+Para poder ser utilizados se debe conectar a la placa el sensor correspondiente.
+En esta sección sólo se describen los bloques y cómo usarlos en Arduino en la Escuela.
+Para saber más respecto los sensores y cómo conectarlos dirigirse a la sección <a class="reference internal" href="../arduino/modules/sensors.html"><span class="doc std std-doc">Sensores</span></a>.</p>
+<section id="distancia">
+<h2>Distancia<a class="headerlink" href="#distancia" title="Enlace a este título">#</a></h2>
+<div id="block_ultrasonic&#64;config" style="width:95%;height:100px"></div>
+<p>Este bloque describe la distancia medida por un sensor ultrasónico (o sonar).
+El resultado es una fracción, correspondiente a la distancia en centímetros.
+Si se usa en modo configurado se debe configurar el sonar utilizando un <a class="reference internal" href="#blocks-ultrasonic-setup"><span class="std std-ref">bloque de configuración de sonar</span></a>.
+Si se usa en modo ligero se debe indicar en qué pines de la placa están conectados los pines ECHO y TRIGGER del sensor, como se muestra a continuación.</p>
+<div id="block_ultrasonic" style="width:95%;height:100px"></div>
+</section>
+<section id="configuracion-de-sonar">
+<span id="blocks-ultrasonic-setup"></span><h2>Configuración de Sonar<a class="headerlink" href="#configuracion-de-sonar" title="Enlace a este título">#</a></h2>
+<div id="block_ultrasonic_setup" style="width:95%;height:100px"></div>
+<p>Este bloque configura un sensor ultrasónico (o sonar) para que pueda ser accedido desde la placa Arduino.
+Se debe indicar en qué pines de la placa están conectados los pines ECHO y TRIGGER del sensor</p>
+</section>
+<section id="iluminacion">
+<h2>Iluminación<a class="headerlink" href="#iluminacion" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;ldr" style="width:95%;height:100px"></div>
+<p>Este bloque indica si un sensor LDR está detectando luz o no.
+El resultado es un valor de verdad.
+Se debe indicar en qué pin de la placa está conectado el pin DO del sensor.
+Desde el menú desplegable se puede modificar para que, en lugar de sólo indicar si está oscuro o no, pase a medir la intensidad lumínica.</p>
+<div id="block_io_analog_sensor&#64;ldr_analog" style="width:95%;height:100px"></div>
+<p>En este caso, el resultado pasa a ser un número entero entre 0 y 1023 y el pin del sensor que se debe indicar en qué pin de la placa está conectado es AO.</p>
+</section>
+<section id="movimiento">
+<h2>Movimiento<a class="headerlink" href="#movimiento" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;pir" style="width:95%;height:100px"></div>
+<p>Este bloque indica si un sensor de movimiento (PIR) está captando movimiento o no.
+El resultado es un valor de verdad.
+Se debe indicar en qué pin de la placa está conectado el pin central del sensor.</p>
+</section>
+<section id="obstaculo">
+<h2>Obstáculo<a class="headerlink" href="#obstaculo" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;ir" style="width:95%;height:100px"></div>
+<p>Este bloque indica si un sensor infrarrojo está detectando obtáculos o no.
+El resultado es un valor de verdad.
+Se debe indicar en qué pin de la placa está conectado el pin S del sensor.</p>
+</section>
+<section id="codigo-ir">
+<h2>Código IR<a class="headerlink" href="#codigo-ir" title="Enlace a este título">#</a></h2>
+<div id="block_io_ir_hex" style="width:95%;height:100px"></div>
+<p>Este bloque describe el código hexadecimal recibido por un sensor infrarrojo.
+El resultado puede ser un número o un texto.
+Si no se recibe ningún código el resultado es 0.
+Se debe indicar en qué pin de la placa está conectado el pin S del sensor.</p>
+</section>
+<section id="linea">
+<h2>Línea<a class="headerlink" href="#linea" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;line" style="width:95%;height:100px"></div>
+<p>Este bloque indica si un sensor de línea está detectando una línea o no.
+El resultado es un valor de verdad.
+Se debe indicar en qué pin de la placa está conectado el pin DO del sensor.</p>
+</section>
+<section id="sonido">
+<h2>Sonido<a class="headerlink" href="#sonido" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;sound" style="width:95%;height:100px"></div>
+<p>Este bloque indica si un micrófono comparador está detectando un cambio sonoro.
+El resultado es un valor de verdad.
+Se debe indicar en qué pin de la placa está conectado el pin DO del sensor.
+Desde el menú desplegable se puede modificar para que, en lugar de sólo indicar si hay un cambio sonoro, pase a medir la intensidad sonora.</p>
+<div id="block_io_analog_sensor&#64;sound_analog" style="width:95%;height:100px"></div>
+<p>En este caso, el resultado pasa a ser un número entero entre 0 y 1023 y el pin del sensor que se debe indicar en qué pin de la placa está conectado es AO.</p>
+</section>
+<section id="campo-magnetico">
+<h2>Campo Magnético<a class="headerlink" href="#campo-magnetico" title="Enlace a este título">#</a></h2>
+<div id="block_io_hall_digital" style="width:95%;height:100px"></div>
+<p>Detecta si hay un imán o campo magnético cerca (módulos KY-024 salida DO o KY-003). El resultado es un valor de verdad.
+Conectá VCC/+ a 5V, GND/- a GND y DO/S a un pin digital. En el KY-024 podés ajustar el umbral con el potenciómetro azul.
+En módulos KY-003 la salida suele ser activa en bajo (LOW al detectar); si se invierte, usá el bloque «no».</p>
+<div id="block_io_hall_analog" style="width:95%;height:100px"></div>
+<p>Mide la intensidad y polaridad del campo magnético como un entero entre 0 y 1023 (KY-024 salida AO o KY-035).
+Conectá VCC/+ a 5V, GND/- a GND y AO/S a un pin analógico (A0–A5). En reposo marca alrededor de 512 y sube o baja según el polo del imán.</p>
+</section>
+<section id="fuego">
+<h2>Detector de Fuego<a class="headerlink" href="#fuego" title="Enlace a este título">#</a></h2>
+<div id="block_io_flame_digital" style="width:95%;height:100px"></div>
+<p>Detecta presencia de llama o radiación infrarroja cercana (KY-026 salida DO). El resultado es un valor de verdad.
+Conectá + a 5V, G a GND y DO a un pin digital, regulando la sensibilidad con el potenciómetro azul. La luz solar directa puede generar falsos positivos.</p>
+<div id="block_io_flame_analog" style="width:95%;height:100px"></div>
+<p>Mide la intensidad de llama entre 0 y 1023 (KY-026 salida AO) conectado a un pin analógico (A0–A5). En los módulos KY-026 estándar el valor disminuye al acercar una llama.</p>
+</section>
+<section id="humedad-del-suelo">
+<h2>Humedad del Suelo<a class="headerlink" href="#humedad-del-suelo" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;soil" style="width:95%;height:100px"></div>
+<p>Este bloque indica si un sensor de humedad del suelo detecta que el suelo está humedo o seco.
+El resultado es un valor de verdad.
+Se debe indicar en qué pin de la placa está conectado el pin DO del sensor.
+Desde el menú desplegable se puede modificar para que, en lugar de sólo indicar si el suelo está húmedo o seco, pase a medir el nivel de humedad.</p>
+<div id="block_io_analog_sensor&#64;soil_analog" style="width:95%;height:100px"></div>
+<p>En este caso, el resultado pasa a ser un número entero entre 0 y 1023 y el pin del sensor que se debe indicar en qué pin de la placa está conectado es AO.</p>
+</section>
+<section id="nivel-de-agua">
+<h2>Nivel de Agua<a class="headerlink" href="#nivel-de-agua" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;water" style="width:95%;height:100px"></div>
+<p>Este bloque describe qué tan sumergido en agua está un sensor de nivel.
+El resultado es un número entero entre 0 y 1023.
+Se debe indicar en qué pin de la placa está conectado el pin S del sensor.</p>
+</section>
+<section id="lluvia">
+<h2>Lluvia<a class="headerlink" href="#lluvia" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;rain" style="width:95%;height:100px"></div>
+<p>Este bloque indica si un sensor de lluvia detecta que está lloviendo o no.
+El resultado es un valor de verdad.
+Se debe indicar en qué pin de la placa está conectado el pin DO del sensor.
+Desde el menú desplegable se puede modificar para que, en lugar de sólo indicar si está lloviendo o no, pase a medir la intensidad de la lluvia.</p>
+<div id="block_io_analog_sensor&#64;rain_analog" style="width:95%;height:100px"></div>
+<p>En este caso, el resultado pasa a ser un número entero entre 0 y 1023 y el pin del sensor que se debe indicar en qué pin de la placa está conectado es AO.</p>
+</section>
+<section id="calidad-del-aire">
+<h2>Calidad del Aire<a class="headerlink" href="#calidad-del-aire" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;air" style="width:95%;height:100px"></div>
+<p>Este bloque describe la calidad del aire medida por un sensor de calidad de aire.
+El resultado es un número entero entre 0 y 1023.
+Se debe indicar en qué pin de la placa está conectado el pin AO del sensor.</p>
+</section>
+<section id="concentracion-de-gases-en-el-aire">
+<h2>Concentración de Gases en el Aire<a class="headerlink" href="#concentracion-de-gases-en-el-aire" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;air_alcohol" style="width:95%;height:100px"></div>
+<p>Este bloque describe la concentración de un gas en el aire medida por un sensor de compuestos químicos.
+El mismo bloque permite determinar la concentración de alcohol, humo y monóxido de carbono.
+El resultado es un número entero entre 0 y 1023.
+Se debe indicar en qué pin de la placa está conectado el pin AO del sensor.</p>
+</section>
+<section id="radiacion-uv">
+<h2>Radiación UV<a class="headerlink" href="#radiacion-uv" title="Enlace a este título">#</a></h2>
+<div id="block_io_analog_sensor&#64;uv" style="width:95%;height:100px"></div>
+<p>Este bloque describe el nivel de radiación UV medida por un sensor UV.
+El resultado es un número entero entre 0 y 1023.
+Se debe indicar en qué pin de la placa está conectado el pin AO del sensor.</p>
+</section>
+<section id="temperatura">
+<h2>Temperatura<a class="headerlink" href="#temperatura" title="Enlace a este título">#</a></h2>
+<div id="block_io_i2c_sensor&#64;temp" style="width:95%;height:100px"></div>
+<p>Este bloque describe la temperatura medida por un sensor de condiciones atmosféricas.
+Funciona con los módulos DHT-11, GY-BME/P280, GY-521 ITG/MPU y LM35.
+El resultado es una fracción.
+Para el módulo DHT-11 se debe indicar en qué pin de la placa está conectado el pin S (o OUT) del sensor.
+Para el módulo LM35 se debe indicar en qué pin de la placa está conectado el pin 1 del sensor.</p>
+</section>
+<section id="humedad">
+<h2>Humedad<a class="headerlink" href="#humedad" title="Enlace a este título">#</a></h2>
+<div id="block_io_i2c_sensor&#64;hum" style="width:95%;height:100px"></div>
+<p>Este bloque describe el porcentaje de humedad medido por un sensor de condiciones atmosféricas.
+Funciona con los módulos DHT-11 y GY-BME/P280.
+El resultado es una fracción.
+Para el módulo DHT-11 se debe indicar en qué pin de la placa está conectado el pin S (o OUT) del sensor.</p>
+</section>
+<section id="presion-atmosferica">
+<h2>Presión Atmosférica<a class="headerlink" href="#presion-atmosferica" title="Enlace a este título">#</a></h2>
+<div id="block_io_i2c_sensor&#64;pres" style="width:95%;height:100px"></div>
+<p>Este bloque describe la presión atmosférica de humedad medido por un sensor de condiciones atmosféricas.
+Funciona con el módulos GY-BME/P280.
+El resultado es una fracción.</p>
+</section>
+<section id="velocidad">
+<h2>Velocidad<a class="headerlink" href="#velocidad" title="Enlace a este título">#</a></h2>
+<div id="block_speed" style="width:95%;height:100px"></div>
+<p>Este bloque describe la velocidad de un motor medida por un velocímetro encoder.
+El resultado es un número entero.
+Se deben indicar en qué pin de la placa está conectado el pin DO del sensor y durante cuánto tiempo medir.</p>
+</section>
+<section id="angulo-de-inclinacion">
+<h2>Ángulo de Inclinación<a class="headerlink" href="#angulo-de-inclinacion" title="Enlace a este título">#</a></h2>
+<div id="block_io_i2c_sensor&#64;accel" style="width:95%;height:100px"></div>
+<p>Este bloque describe el ángulo de inclinación percibido por un acelerómetro sobre alguno de los 3 ejes.
+Funciona con los módulos GY-521 ITG/MPU y GY-291 ADXL345.
+El resultado es un número entero.</p>
+</section>
+<section id="nivel-de-inclinacion">
+<h2>Nivel de Inclinación<a class="headerlink" href="#nivel-de-inclinacion" title="Enlace a este título">#</a></h2>
+<div id="block_io_i2c_sensor&#64;gyro" style="width:95%;height:100px"></div>
+<p>Este bloque describe el nivel de inclinación percibido por un giróscopo sobre alguno de los 3 ejes.
+Funciona con el módulos GY-521 ITG/MPU.
+El resultado es un número entero.</p>
+</section>
+<section id="interruptor-tactil-presionado">
+<h2>Interruptor Táctil Presionado<a class="headerlink" href="#interruptor-tactil-presionado" title="Enlace a este título">#</a></h2>
+<div id="block_io_touch" style="width:95%;height:100px"></div>
+<p>Este bloque indica si un interruptor táctil está siendo presionado o no.
+El resultado es un valor de verdad.
+Se debe indicar en qué pin de la placa está conectado el pin DO del sensor.</p>
+</section>
+<section id="potenciometro">
+<h2>Potenciómetro<a class="headerlink" href="#potenciometro" title="Enlace a este título">#</a></h2>
+<div id="block_io_potentiometer" style="width:95%;height:100px"></div>
+<p>Lee la posición de un potenciómetro como un número entero entre 0 y 1023.
+Conectá un extremo a 5V, el otro a GND y la pata central (cursor) a un pin analógico (A0–A5). Podés combinarlo con «mapear» para escalar a ángulos (0–180) o brillo PWM (0–255).</p>
+</section>
+<section id="boton-de-shield-lcd">
+<h2>Botón de Shield LCD<a class="headerlink" href="#boton-de-shield-lcd" title="Enlace a este título">#</a></h2>
+<div id="block_lcd_shield_btn" style="width:95%;height:100px"></div>
+<p>Este bloque indica si un determinado botón del shield LCD Keypad está siendo presionado (Arriba, Abajo, Izquierda, Derecha, Select o Ninguno).
+El resultado es un valor de verdad obtenido leyendo la escalera resistiva conectada al pin analógico A0, sin necesidad de bloque de configuración.</p>
+</section>
+<section id="posicion-de-joystick">
+<h2>Posición de Joystick<a class="headerlink" href="#posicion-de-joystick" title="Enlace a este título">#</a></h2>
+<div id="block_joystick_axis&#64;config" style="width:95%;height:100px"></div>
+<p>Este bloque describe la posición de un joystick sobre uno de los 2 ejes.
+El resultado es un número entero entre 0 y 1023.
+Si se usa en modo configurado se debe configurar el joystick utilizando un <a class="reference internal" href="#blocks-joystick-setup"><span class="std std-ref">bloque de configuración de joystick</span></a>.
+Si se usa en modo ligero se debe indicar en qué pin de la placa está conectado el pin VRx (para medir sobre el eje X) o el pin VRy (para medir sobre el eje Y) del joystick, como se muestra a continuación.</p>
+<div id="block_joystick_axis" style="width:95%;height:100px"></div>
+</section>
+<section id="interruptor-de-joystick-presionado">
+<h2>Interruptor de Joystick Presionado<a class="headerlink" href="#interruptor-de-joystick-presionado" title="Enlace a este título">#</a></h2>
+<div id="block_joystick_push&#64;config" style="width:95%;height:100px"></div>
+<p>Este bloque indica si un interruptor de joystick está siendo presionado o no.
+El resultado es un valor de verdad.
+Si se usa en modo configurado se debe configurar el joystick utilizando un <a class="reference internal" href="#blocks-joystick-setup"><span class="std std-ref">bloque de configuración de joystick</span></a>.
+Si se usa en modo ligero se debe indicar en qué pin de la placa está conectado el pin SW del joystick, como se muestra a continuación.</p>
+<div id="block_joystick_push" style="width:95%;height:100px"></div>
+</section>
+<section id="configuracion-de-joystick">
+<span id="blocks-joystick-setup"></span><h2>Configuración de Joystick<a class="headerlink" href="#configuracion-de-joystick" title="Enlace a este título">#</a></h2>
+<div id="block_joystick_setup" style="width:95%;height:100px"></div>
+<p>Este bloque configura un joystick para que pueda ser accedido desde la placa Arduino.
+Se debe indicar en qué pines de la placa están conectados los pines VRx, VRy y SW del joystick.</p>
+</section>
+<section id="tecla-de-teclado-presionada">
+<h2>Tecla de Teclado Presionada<a class="headerlink" href="#tecla-de-teclado-presionada" title="Enlace a este título">#</a></h2>
+<div id="block_keypad" style="width:95%;height:100px"></div>
+<p>Este bloque describe la tecla que está siendo presionada en un teclado 4x4.
+El resultado es un texto.
+Si no se está presionando ninguna tecla el resultado es un texto vacío.
+Para poder usar este bloque se debe configurar el teclado utilizando un <a class="reference internal" href="#blocks-keypad-setup"><span class="std std-ref">bloque de configuración para teclado</span></a>.</p>
+</section>
+<section id="configuracion-de-teclado">
+<span id="blocks-keypad-setup"></span><h2>Configuración de Teclado<a class="headerlink" href="#configuracion-de-teclado" title="Enlace a este título">#</a></h2>
+<div id="block_keypad_setup" style="width:95%;height:100px"></div>
+<p>Este bloque configura un teclado 4x4 para que pueda ser accedido desde la placa Arduino.
+Se debe indicar en qué pines de la placa están conectados los pines 1 a 8 del teclado.</p>
+</section>
+<section id="identificador-de-tarjeta">
+<h2>Identificador de Tarjeta<a class="headerlink" href="#identificador-de-tarjeta" title="Enlace a este título">#</a></h2>
+<div id="block_rfid&#64;config" style="width:95%;height:100px"></div>
+<p>Este bloque describe el identificador de la tarjeta que está siendo detectada por un lector de tarjetas rfid.
+El resultado es un texto.
+Si no se está detectando ninguna tarjeta el resultado es un texto vacío.
+Si se usa en modo configurado se debe configurar el lector utilizando un <a class="reference internal" href="#blocks-rfid-setup"><span class="std std-ref">bloque de configuración de lector RFID</span></a>.
+Si se usa en modo ligero se debe indicar en qué pines de la placa están conectados los pines SDA y RST del lector, como se muestra a continuación.</p>
+<div id="block_rfid" style="width:95%;height:100px"></div>
+</section>
+<section id="configuracion-de-lector-rfid">
+<span id="blocks-rfid-setup"></span><h2>Configuración de Lector RFID<a class="headerlink" href="#configuracion-de-lector-rfid" title="Enlace a este título">#</a></h2>
+<div id="block_rfid_setup" style="width:95%;height:100px"></div>
+<p>Este bloque configura un lector de tarjetas RFID para que pueda ser accedido desde la placa Arduino.
+Se debe indicar en qué pines de la placa están conectados los pines SDA y RST del lector.</p>
+</section>
+<section id="fecha-y-hora">
+<h2>Fecha y Hora<a class="headerlink" href="#fecha-y-hora" title="Enlace a este título">#</a></h2>
+<div id="block_clock_get" style="width:95%;height:100px"></div>
+<p>Este bloque describe la fecha y/o la hora registradas en un reloj.
+Para poder usar este bloque se debe configurar el reloj utilizando un <a class="reference internal" href="#blocks-clock-setup"><span class="std std-ref">bloque de configuración para reloj</span></a>.</p>
+</section>
+<section id="puesta-en-hora-de-reloj">
+<h2>Puesta en Hora de Reloj<a class="headerlink" href="#puesta-en-hora-de-reloj" title="Enlace a este título">#</a></h2>
+<div id="block_clock_set" style="width:95%;height:100px"></div>
+<p>Este bloque pone en hora un reloj.
+Se debe indicar cuál es la fecha y/o la hora que se desea registrar en el reloj.
+Si bien es un comando se encuentra en la sección de sensores porque se requiere para configurar un sensor.
+Para poder usar este bloque se debe configurar el reloj utilizando un <a class="reference internal" href="#blocks-clock-setup"><span class="std std-ref">bloque de configuración para reloj</span></a>.</p>
+</section>
+<section id="configuracion-de-reloj">
+<span id="blocks-clock-setup"></span><h2>Configuración de Reloj<a class="headerlink" href="#configuracion-de-reloj" title="Enlace a este título">#</a></h2>
+<div id="block_clock_setup" style="width:95%;height:100px"></div>
+<p>Este bloque configura un reloj para que pueda ser accedido desde la placa Arduino.
+Se debe indicar en qué pines de la placa están conectados los pines CLK, DAT y RST del reloj.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./manual/blocks"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+                <footer class="bd-footer-article">
+                  
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="vars.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Bloques de variables</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="actuers.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Bloques de actuadores</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div></div>
+  
+</div>
+
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenidos
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distancia">Distancia</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-de-sonar">Configuración de Sonar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iluminacion">Iluminación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#movimiento">Movimiento</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obstaculo">Obstáculo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#codigo-ir">Código IR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linea">Línea</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sonido">Sonido</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#campo-magnetico">Campo Magnético</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fuego">Detector de Fuego</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#humedad-del-suelo">Humedad del Suelo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nivel-de-agua">Nivel de Agua</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lluvia">Lluvia</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calidad-del-aire">Calidad del Aire</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#concentracion-de-gases-en-el-aire">Concentración de Gases en el Aire</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#radiacion-uv">Radiación UV</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#temperatura">Temperatura</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#humedad">Humedad</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#presion-atmosferica">Presión Atmosférica</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#velocidad">Velocidad</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#angulo-de-inclinacion">Ángulo de Inclinación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nivel-de-inclinacion">Nivel de Inclinación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interruptor-tactil-presionado">Interruptor Táctil Presionado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#potenciometro">Potenciómetro</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boton-de-shield-lcd">Botón de Shield LCD</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posicion-de-joystick">Posición de Joystick</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interruptor-de-joystick-presionado">Interruptor de Joystick Presionado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-de-joystick">Configuración de Joystick</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tecla-de-teclado-presionada">Tecla de Teclado Presionada</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-de-teclado">Configuración de Teclado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identificador-de-tarjeta">Identificador de Tarjeta</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-de-lector-rfid">Configuración de Lector RFID</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fecha-y-hora">Fecha y Hora</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#puesta-en-hora-de-reloj">Puesta en Hora de Reloj</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuracion-de-reloj">Configuración de Reloj</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Grupo de Educación en Programación, Lenguajes e Información (epli)
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  <p class="copyright">
+    
+      © Copyright 2024.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

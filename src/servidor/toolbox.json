@@ -1,0 +1,956 @@
+{
+  "default":"basic",
+  "toolboxes":[
+    { "ID":"#ej1",
+      "bloques":[
+        "io_digitalwrite",
+        "io_digitalread",
+        "controls_fixed_if",
+        "controls_repeat_ext"
+      ]
+    },
+    { "ID":"minimal",
+      "categorias":[
+        {"cat_id":"catPins", "style":"pins", "bloques":[
+          "io_digitalwrite",
+          "io_digitalread",
+          "io_analogwrite",
+          "io_analogread"]},
+        {"cat_id":"catControl", "style":"control", "bloques":[
+          "time_delay_dc",
+          "time_millis",
+          "controls_if",
+          "controls_repeat_ext",
+          "controls_whileUntil@until"]},
+        {"cat_id":"catProcs", "style":"procedimientos", "custom":"PROCEDURES"},
+        {"cat_id":"catFuncs", "style":"funciones", "custom":"FUNCTIONS"},
+        {"cat_id":"catDatos", "style":"valores", "bloques":[
+          "define_def",
+          "define_use",
+          "io_highlow@true",
+          "logic_boolean@true",
+          "math_number",
+          "text",
+          "io_pin_digital",
+          "io_pin_analog",
+          "io_pin_pwm",
+          "io_pin_int"]},
+        {"cat_id":"catVariables", "style":"variables", "custom":"VARIABLES"},
+        {"cat_id":"catOper", "style":"operaciones", "bloques":[
+          "logic_compare@eq",
+          "logic_operation@and",
+          "logic_negate",
+          "math_arithmetic@plus",
+          "math_single1@neg",
+          "text_join@join"]},
+        {"cat_id":"catComms", "style":"comm", "bloques":[
+          "serial_print_noinit"]}
+      ]
+    },
+    { "ID":"basic",
+      "categorias":[
+        {"cat_id":"catControl", "style":"control", "bloques":[
+          "time_delay_dc",
+          "controls_fixed_if",
+          "controls_fixed_if_else",
+          "controls_repeat_ext",
+          "controls_whileUntil@until",
+          "controls_forEach",
+          "controls_forever",
+          "controls_wait_until",
+          "event_period",
+          "event_condition"]},
+        {"cat_id":"catProcs", "style":"procedimientos", "custom":"PROCEDURES"},
+        {"cat_id":"catFuncs", "style":"funciones", "custom":"FUNCTIONS"},
+        {"cat_id":"catDatos", "style":"valores", "bloques":"valores",
+        "categorias":[
+          {"cat_id":"catValoresPins", "style":"valores", "bloques":"valores_pins"},
+          {"cat_id":"catValoresLogic", "style":"valores", "bloques":"valores_logic"},
+          {"cat_id":"catValoresMath", "style":"valores", "bloques":"valores_math"},
+          {"cat_id":"catValoresText", "style":"valores", "bloques":"valores_text"},
+          {"cat_id":"catValoresList", "style":"valores", "bloques":"valores_list"},
+          {"cat_id":"catValoresOtros", "style":"valores", "bloques":"valores_otros"}
+          ]},
+        {"cat_id":"catVariables", "style":"variables", "custom":"VARIABLES"},
+        {"cat_id":"catOper", "style":"operaciones", "bloques":"operaciones", "categorias":[
+          {"cat_id":"catOperacionesLogic", "style":"operaciones", "bloques":"operaciones_logic"},
+          {"cat_id":"catOperacionesMath", "style":"operaciones", "bloques":"operaciones_math"},
+          {"cat_id":"catOperacionesText", "style":"operaciones", "bloques":"operaciones_text"},
+          {"cat_id":"catOperacionesList", "style":"operaciones", "bloques":"operaciones_list"},
+          {"cat_id":"catOperacionesOtros", "style":"operaciones", "bloques":"operaciones_otros"}
+          ]},
+        {"cat_id":"catSensores", "style":"sensores", "bloques":"sensores", "categorias":[
+          {"cat_id":"catSensoresEntorno", "style":"sensores", "bloques":"sensores_entorno"},
+          {"cat_id":"catSensoresClima", "style":"sensores", "bloques":"sensores_clima"},
+          {"cat_id":"catSensoresMovimiento", "style":"sensores", "bloques":"sensores_movimiento"},
+          {"cat_id":"catSensoresBotones", "style":"sensores", "bloques":"sensores_botones"},
+          {"cat_id":"catSensoresOtros", "style":"sensores", "bloques":"sensores_otros"}
+          ]},
+        {"cat_id":"catActuadores", "style":"actuadores", "bloques":"actuadores", "categorias":[
+          {"cat_id":"catDiodos", "style":"actuadores", "bloques":"actuadores_diodos"},
+          {"cat_id":"catMotors", "style":"actuadores", "bloques":"actuadores_motores"},
+          {"cat_id":"catLCD", "style":"actuadores", "bloques":"actuadores_lcd"},
+          {"cat_id":"catActuadoresOtros", "style":"actuadores", "bloques":"actuadores_otros"}
+          ]},
+        {"cat_id":"catComms", "style":"comm", "bloques":"comm", "categorias":[
+          {"cat_id":"catSD", "style":"comm", "bloques":"comm_sd"},
+          {"cat_id":"catBT", "style":"comm", "bloques":"comm_bt"},
+          {"cat_id":"catWiFi", "style":"comm", "bloques":"comm_wifi"},
+          {"cat_id":"catCommOtros", "style":"comm", "bloques":"comm_otros"}
+          ]},
+        {"cat_id":"catDebug", "style":"debug", "bloques":[
+          "i2c_scanner"]}
+      ],
+      "grupos":{
+        "valores_pins":[
+          "io_pin_digital",
+          "io_pin_analog",
+          "io_pin_pwm",
+          "io_pin_int",
+          "io_pin_dconn"
+        ],
+        "valores_logic":[
+          "io_highlow@true",
+          "logic_boolean@true"
+        ],
+        "valores_math":[
+          "math_number",
+          "math_float",
+          "math_random_int",
+          "math_random_float",
+          "range"
+        ],
+        "valores_text":[
+          "text",
+          "text_sp"
+        ],
+        "valores_list":[
+          "lists_create_with@empty",
+          "lists_create_with@3",
+          "lista_repeticion"
+        ],
+        "valores_otros":[
+          "valor_nota",
+          "bitmap@8x12",
+          "bitmap@8x8",
+          "bitmap@8x5",
+          "valor_ip4"
+        ],
+        "valores":[
+          "define_def",
+          "define_use",
+          "valores_logic",
+          "valores_math",
+          "valores_text",
+          "valores_list",
+          "valores_otros",
+          "valores_pins"
+        ],
+        "operaciones_logic":[
+          "logic_compare@eq",
+          "logic_compare@gt",
+          "logic_operation@and",
+          "logic_operation@or",
+          "logic_negate",
+          "logic_ternary"
+        ],
+        "operaciones_math":[
+          "math_arithmetic@plus",
+          "math_arithmetic@times",
+          "math_single1@neg",
+          "math_minmax"
+        ],
+        "operaciones_text":[
+          "text_isEmpty",
+          "text_length",
+          "text_join@cast",
+          "text_join@join"
+        ],
+        "operaciones_list":[
+          "lists_isEmpty",
+          "lists_length",
+          "operacion_lista_acceso@get",
+          "operacion_lista_acceso@insert",
+          "operacion_lista_acceso@remove",
+          "lists_indexOf",
+          "operacion_lista_acceso@set",
+          "math_on_list@sum",
+          "operacion_lista_modificacion@sub",
+          "operacion_lista_modificacion@sort",
+          "operacion_lista_modificacion@reverse"
+        ],
+        "operaciones_otros":[
+          "base_map"
+        ],
+        "operaciones":[
+          "operaciones_logic",
+          "operaciones_math",
+          "operaciones_text",
+          "operaciones_list",
+          "operaciones_otros"
+        ],
+        "sensores_entorno":[
+          "ultrasonic_setup",
+          "ultrasonic",
+          "#event_ultrasonic",
+          "io_analog_sensor@ldr",
+          "io_analog_sensor@ldr_analog",
+          "#event_ldr",
+          "#event_ldr_analog",
+          "io_analog_sensor@pir",
+          "#event_pir",
+          "io_analog_sensor@ir",
+          "io_ir_hex",
+          "io_analog_sensor@sound",
+          "io_analog_sensor@sound_analog",
+          "io_hall_digital",
+          "io_hall_analog",
+          "io_flame_digital",
+          "io_flame_analog"],
+        "sensores_clima":[
+          "io_analog_sensor@soil",
+          "io_analog_sensor@soil_analog",
+          "io_analog_sensor@water",
+          "io_analog_sensor@rain",
+          "io_analog_sensor@rain_analog",
+          "io_analog_sensor@air",
+          "io_analog_sensor@air_alcohol",
+          "io_analog_sensor@uv",
+          "io_i2c_sensor@temp",
+          "io_i2c_sensor@hum",
+          "io_i2c_sensor@pres"],
+        "sensores_movimiento":[
+          "speed",
+          "io_i2c_sensor@accel",
+          "io_i2c_sensor@gyro",
+          "#io_i2c_sensor@magnet"],
+        "sensores_botones":[
+          "io_touch",
+          "io_potentiometer",
+          "joystick_setup",
+          "joystick_axis",
+          "joystick_push",
+          "#event_joystick_axis_change",
+          "#event_joystick_axis_limit",
+          "keypad_setup",
+          "keypad",
+          "event_keypad",
+          "remote_setup",
+          "remote_setup_custom",
+          "event_remote",
+          "lcd_shield_btn"],
+        "sensores_otros":[
+          "time_millis",
+          "sensores_otros_sin_millis"],
+        "sensores_otros_sin_millis":[
+          "#color_setup",
+          "#color",
+          "rfid_setup",
+          "rfid",
+          "event_rfid"],
+        "sensores":[
+          "time_millis",
+          "sensores_entorno",
+          "sensores_clima",
+          "sensores_movimiento",
+          "sensores_botones",
+          "sensores_otros_sin_millis"],
+        "actuadores_diodos":[
+          "io_switch@led",
+          "io_led_rgb",
+          "io_laser_emit",
+          "io_switch@buzzer"],
+        "actuadores_motores":[
+          "servo",
+          "io_switch@servo",
+          "io_switch@motordc",
+          "h_bridge_setup",
+          "h_bridge",
+          "#stepper_setup",
+          "#stepper_step"],
+        "actuadores_lcd":[
+          "builtin_led_matrix_draw",
+          "builtin_led_matrix_clear",
+          "led_matrix_setup",
+          "led_matrix_write",
+          "led_matrix_draw",
+          "led_matrix_set",
+          "led_matrix_clear",
+          "lcd_setup",
+          "lcd",
+          "lcd_draw",
+          "lcd_move",
+          "lcd_shield",
+          "lcd_clear",
+          "lcd_shield_clear"],
+        "actuadores_otros":[
+          "io_switch@rele"],
+        "actuadores":[
+          "io_builtin_led_on",
+          "io_builtin_led_off",
+          "actuadores_diodos",
+          "actuadores_motores",
+          "actuadores_lcd",
+          "actuadores_otros"],
+        "comm":[
+          "serial_print_noinit",
+          "comm_sd",
+          "comm_bt",
+          "comm_wifi",
+          "comm_spi"],
+        "comm_sd":[
+          "sd_setup",
+          "sd_file_access@readFile",
+          "sd_file_access@writeFile",
+          "sd_file_access@createFile",
+          "sd_file_access@createDir",
+          "sd_ls@both"],
+        "comm_bt":[
+          "bt_setup",
+          "bt_read",
+          "bt_write",
+          "builtin_ble_setup",
+          "builtin_ble_poll",
+          "builtin_ble_read",
+          "builtin_ble_write",
+          "event_builtin_ble_recv@msg",
+          "event_builtin_ble_genericRecv@msg"],
+        "comm_wifi":[
+          "builtin_wifi_setup",
+          "builtin_wifi_status",
+          "#builtin_wifi_runAp",
+          "#builtin_wifi_connectAp",
+          "#builtin_wifi_runServer",
+          "event_builtin_wifi_get",
+          "event_builtin_wifi_genericGet"],
+        "comm_spi":[
+          "#spi_setup",
+          "#spi_transfer",
+          "#spi_transfer_return"
+        ],
+        "comm_otros":[
+          "comm_spi",
+          "serial_print_noinit"
+        ]
+      }
+    },
+    { "ID":"begin",
+      "categorias":[
+        {"cat_id":"catControl", "style":"control", "bloques":[
+          "time_delay_dc",
+          "controls_fixed_if",
+          "controls_fixed_if_else",
+          "controls_repeat_ext",
+          "controls_whileUntil@until",
+          "event_period",
+          "event_condition"]},
+        {"cat_id":"catProcs", "style":"procedimientos", "custom":"PROCEDURES"},
+        {"cat_id":"catFuncs", "style":"funciones", "custom":"FUNCTIONS"},
+        {"cat_id":"catDatos", "style":"valores", "bloques":[
+          "define_def",
+          "define_use",
+          "io_highlow@true",
+          "logic_boolean@true",
+          "math_number",
+          "text",
+          "text_sp",
+          "valor_nota",
+          "bitmap@8x5",
+          "range",
+          "io_analogread",
+          "io_pin_digital",
+          "io_pin_analog",
+          "io_pin_pwm",
+          "io_pin_int"]},
+        {"cat_id":"catVariables", "style":"variables", "custom":"VARIABLES"},
+        {"cat_id":"catOper", "style":"operaciones", "bloques":[
+          "logic_compare@eq",
+          "logic_compare@gt",
+          "logic_operation@and",
+          "logic_operation@or",
+          "logic_negate",
+          "math_arithmetic@plus",
+          "math_arithmetic@times",
+          "math_single1@neg",
+          "text_join@join",
+          "base_map"]},
+        {"cat_id":"catSensores", "style":"sensores", "bloques":[
+          "time_millis",
+          "io_analog_sensor@ldr",
+          "io_analog_sensor@ldr_analog",
+          "io_analog_sensor@pir",
+          "ultrasonic_setup",
+          "ultrasonic",
+          "io_hall_digital",
+          "io_hall_analog",
+          "io_potentiometer",
+          "io_flame_digital",
+          "io_flame_analog",
+          "lcd_shield_btn"]},
+        {"cat_id":"catActuadores", "style":"actuadores", "bloques":[
+          "#io_builtin_led_on",
+          "#io_builtin_led_off",
+          "io_switch@led",
+          "io_led_rgb",
+          "io_laser_emit",
+          "io_switch@buzzer",
+          "servo",
+          "lcd_setup",
+          "lcd",
+          "lcd_draw",
+          "lcd_move",
+          "lcd_shield",
+          "lcd_clear",
+          "lcd_shield_clear"]},
+        {"cat_id":"catComms", "style":"comm", "bloques":[
+          "serial_print_noinit"]}
+      ]
+    },
+    { "ID":"advance",
+      "categorias":[
+        {"cat_id":"catControl", "style":"control", "bloques":[
+          "time_delay_dc",
+          "controls_fixed_if",
+          "controls_fixed_if_else",
+          "controls_repeat_ext",
+          "controls_whileUntil@until",
+          "controls_forEach",
+          "controls_wait_until",
+          "event_period",
+          "event_condition"]},
+        {"cat_id":"catProcs", "style":"procedimientos", "custom":"PROCEDURES"},
+        {"cat_id":"catFuncs", "style":"funciones", "custom":"FUNCTIONS"},
+        {"cat_id":"catDatos", "style":"valores", "bloques":"valores",
+        "categorias":[
+          {"cat_id":"catValoresPins", "style":"valores", "bloques":"valores_pins"},
+          {"cat_id":"catValoresLogic", "style":"valores", "bloques":"valores_logic"},
+          {"cat_id":"catValoresMath", "style":"valores", "bloques":"valores_math"},
+          {"cat_id":"catValoresText", "style":"valores", "bloques":"valores_text"},
+          {"cat_id":"catValoresList", "style":"valores", "bloques":"valores_list"},
+          {"cat_id":"catValoresTime", "style":"valores", "bloques":"valores_time"},
+          {"cat_id":"catValoresOtros", "style":"valores", "bloques":"valores_otros"}
+          ]},
+        {"cat_id":"catVariables", "style":"variables", "custom":"VARIABLES"},
+        {"cat_id":"catOper", "style":"operaciones", "bloques":[
+          "logic_compare@eq",
+          "logic_compare@gt",
+          "logic_operation@and",
+          "logic_operation@or",
+          "logic_negate",
+          "math_arithmetic@plus",
+          "math_arithmetic@times",
+          "math_single1@neg",
+          "math_minmax",
+          "math_constrain_v@between",
+          "text_isEmpty",
+          "text_length",
+          "text_join@join",
+          "lists_isEmpty",
+          "lists_length",
+          "operacion_lista_acceso@get",
+          "operacion_lista_acceso@insert",
+          "operacion_lista_acceso@remove",
+          "base_map"]},
+        {"cat_id":"catSensores", "style":"sensores", "bloques":[
+          "time_millis",
+          "io_analog_sensor@ldr",
+          "io_analog_sensor@ldr_analog",
+          "io_analog_sensor@pir",
+          "ultrasonic_setup",
+          "ultrasonic",
+          "io_analog_sensor@sound",
+          "io_analog_sensor@sound_analog",
+          "io_i2c_sensor@accel",
+          "joystick_setup",
+          "joystick_axis",
+          "joystick_push",
+          "remote_setup",
+          "remote_setup_custom",
+          "event_remote",
+          "clock_setup",
+          "clock_get",
+          "clock_set",
+          "io_hall_digital",
+          "io_hall_analog",
+          "io_potentiometer",
+          "io_flame_digital",
+          "io_flame_analog",
+          "lcd_shield_btn"]},
+        {"cat_id":"catActuadores", "style":"actuadores", "bloques":[
+          "#io_builtin_led_on",
+          "#io_builtin_led_off",
+          "io_switch@led",
+          "io_led_rgb",
+          "io_laser_emit",
+          "io_switch@buzzer",
+          "servo",
+          "builtin_led_matrix_draw",
+          "builtin_led_matrix_clear",
+          "led_matrix_setup",
+          "led_matrix_write",
+          "led_matrix_draw",
+          "led_matrix_set",
+          "led_matrix_clear",
+          "lcd_setup",
+          "lcd",
+          "lcd_draw",
+          "lcd_move",
+          "lcd_shield",
+          "lcd_clear",
+          "lcd_shield_clear"]},
+        {"cat_id":"catComms", "style":"comm", "bloques":"comm", "categorias":[
+          {"cat_id":"catSD", "style":"comm", "bloques":"comm_sd"},
+          {"cat_id":"catBT", "style":"comm", "bloques":"comm_bt"},
+          {"cat_id":"catWiFi", "style":"comm", "bloques":"comm_wifi"},
+          {"cat_id":"catCommOtros", "style":"comm", "bloques":"comm_otros"}
+          ]},
+        {"cat_id":"catPins", "style":"pins", "bloques":[
+          "io_digitalwrite",
+          "io_digitalread",
+          "io_analogwrite",
+          "io_analogread"]},
+        {"cat_id":"catDebug", "style":"debug", "bloques":[
+          "i2c_scanner"]}
+      ],
+      "grupos": {
+        "valores_pins":[
+          "io_pin_digital",
+          "io_pin_analog",
+          "io_pin_pwm",
+          "io_pin_int",
+          "io_pin_dconn"
+        ],
+        "valores_logic":[
+          "io_highlow@true",
+          "logic_boolean@true"
+        ],
+        "valores_math":[
+          "math_number",
+          "math_float",
+          "range"
+        ],
+        "valores_text":[
+          "text",
+          "text_sp"
+        ],
+        "valores_list":[
+          "lists_create_with@empty",
+          "lists_create_with@3",
+          "lista_repeticion"
+        ],
+        "valores_time":[
+          "valor_mes",
+          "valor_fecha",
+          "valor_horario",
+          "valor_fecha_y_hora"
+        ],
+        "valores_otros":[
+          "valor_nota",
+          "sd_file@file",
+          "sd_file@folder",
+          "bitmap@8x12",
+          "bitmap@8x8",
+          "bitmap@8x5",
+          "valor_ip4"
+        ],
+        "valores":[
+          "define_def",
+          "define_use",
+          "valores_logic",
+          "valores_math",
+          "valores_text",
+          "valores_list",
+          "valores_time",
+          "valores_otros",
+          "valores_pins"
+        ],
+        "comm":[
+          "serial_print_noinit",
+          "comm_sd",
+          "comm_bt",
+          "comm_wifi"],
+        "comm_sd":[
+          "sd_setup",
+          "sd_file_access@readFile",
+          "sd_file_access@writeFile",
+          "sd_file_access@createFile",
+          "sd_file_access@createDir"],
+        "comm_bt":[
+          "builtin_ble_setup",
+          "builtin_ble_poll",
+          "builtin_ble_read",
+          "builtin_ble_write",
+          "event_builtin_ble_recv@msg",
+          "event_builtin_ble_genericRecv@msg"],
+        "comm_wifi":[
+          "builtin_wifi_setup",
+          "builtin_wifi_status",
+          "#builtin_wifi_runAp",
+          "#builtin_wifi_connectAp",
+          "#builtin_wifi_runServer",
+          "event_builtin_wifi_get",
+          "event_builtin_wifi_genericGet"],
+        "comm_otros":[
+          "serial_print_noinit"
+        ]
+      }
+    },
+    { "ID":"full",
+      "categorias":[
+        {"cat_id":"catControl", "style":"control", "bloques":"control", "categorias":[
+          {"cat_id":"catControlTime", "style":"control", "bloques":"control_tiempo"},
+          {"cat_id":"catControlAlt", "style":"control", "bloques":"control_alternativas"},
+          {"cat_id":"catControlRep", "style":"control", "bloques":"control_repeticiones"},
+          {"cat_id":"catEvents", "style":"control", "bloques":"control_eventos"}
+          ]},
+        {"cat_id":"catProcs", "style":"procedimientos", "custom":"PROCEDURES"},
+        {"cat_id":"catFuncs", "style":"funciones", "custom":"FUNCTIONS"},
+        {"cat_id":"catDatos", "style":"valores", "bloques":"valores",
+        "categorias":[
+          {"cat_id":"catValoresPins", "style":"valores", "bloques":"valores_pins"},
+          {"cat_id":"catValoresLogic", "style":"valores", "bloques":"valores_logic"},
+          {"cat_id":"catValoresMath", "style":"valores", "bloques":"valores_math"},
+          {"cat_id":"catValoresText", "style":"valores", "bloques":"valores_text"},
+          {"cat_id":"catValoresList", "style":"valores", "bloques":"valores_list"},
+          {"cat_id":"catValoresTime", "style":"valores", "bloques":"valores_time"},
+          {"cat_id":"catValoresOtros", "style":"valores", "bloques":"valores_otros"}
+          ]},
+        {"cat_id":"catVariables", "style":"variables", "custom":"VARIABLES"},
+        {"cat_id":"catOper", "style":"operaciones", "bloques":"operaciones", "categorias":[
+          {"cat_id":"catOperacionesLogic", "style":"operaciones", "bloques":"operaciones_logic"},
+          {"cat_id":"catOperacionesMath", "style":"operaciones", "bloques":"operaciones_math"},
+          {"cat_id":"catOperacionesText", "style":"operaciones", "bloques":"operaciones_text"},
+          {"cat_id":"catOperacionesList", "style":"operaciones", "bloques":"operaciones_list"},
+          {"cat_id":"catOperacionesOtros", "style":"operaciones", "bloques":"operaciones_otros"}
+          ]},
+        {"cat_id":"catSensores", "style":"sensores", "bloques":"sensores", "categorias":[
+          {"cat_id":"catSensoresEntorno", "style":"sensores", "bloques":"sensores_entorno"},
+          {"cat_id":"catSensoresClima", "style":"sensores", "bloques":"sensores_clima"},
+          {"cat_id":"catSensoresMovimiento", "style":"sensores", "bloques":"sensores_movimiento"},
+          {"cat_id":"catSensoresBotones", "style":"sensores", "bloques":"sensores_botones"},
+          {"cat_id":"catSensoresOtros", "style":"sensores", "bloques":"sensores_otros"}
+          ]},
+        {"cat_id":"catActuadores", "style":"actuadores", "bloques":"actuadores", "categorias":[
+          {"cat_id":"catDiodos", "style":"actuadores", "bloques":"actuadores_diodos"},
+          {"cat_id":"catMotors", "style":"actuadores", "bloques":"actuadores_motores"},
+          {"cat_id":"catLCD", "style":"actuadores", "bloques":"actuadores_lcd"},
+          {"cat_id":"catActuadoresOtros", "style":"actuadores", "bloques":"actuadores_otros"}
+          ]},
+        {"cat_id":"catComms", "style":"comm", "bloques":"comm", "categorias":[
+          {"cat_id":"catSD", "style":"comm", "bloques":"comm_sd"},
+          {"cat_id":"catBT", "style":"comm", "bloques":"comm_bt"},
+          {"cat_id":"catWiFi", "style":"comm", "bloques":"comm_wifi"},
+          {"cat_id":"catCommOtros", "style":"comm", "bloques":"comm_otros"}
+          ]},
+        {"cat_id":"catPins", "style":"pins", "bloques":[
+          "io_digitalwrite",
+          "io_digitalread",
+          "io_analogwrite",
+          "io_analogread"]},
+        {"cat_id":"catDebug", "style":"debug", "bloques":[
+          "boom",
+          "i2c_scanner"]}
+      ],
+      "grupos":{
+        "control_alternativas":[
+          "controls_fixed_if",
+          "controls_fixed_if_else",
+          "controls_if"
+        ],
+        "control_repeticiones":[
+          "controls_repeat_ext",
+          "controls_for",
+          "controls_whileUntil@until",
+          "controls_forEach",
+          "controls_forever"
+        ],
+        "control_tiempo":[
+          "time_delay_dc",
+          "controls_wait_until"
+        ],
+        "control_eventos":[
+          "event_period",
+          "event_condition"
+        ],
+        "control":[
+          "time_delay_dc",
+          "control_alternativas",
+          "control_repeticiones",
+          "controls_wait_until",
+          "control_eventos"
+        ],
+        "valores_pins":[
+          "io_pin_digital",
+          "io_pin_analog",
+          "io_pin_pwm",
+          "io_pin_int",
+          "io_pin_dconn"
+        ],
+        "valores_logic":[
+          "io_highlow@true",
+          "logic_boolean@true"
+        ],
+        "valores_math":[
+          "math_number",
+          "math_float",
+          "math_constant",
+          "math_random_int",
+          "math_random_float",
+          "range"
+        ],
+        "valores_text":[
+          "text",
+          "text_sp"
+        ],
+        "valores_list":[
+          "lists_create_with@empty",
+          "lists_create_with@3",
+          "lista_repeticion"
+        ],
+        "valores_time":[
+          "valor_mes",
+          "valor_fecha",
+          "valor_horario",
+          "valor_fecha_y_hora"
+        ],
+        "valores_otros":[
+          "valor_nota",
+          "sd_file@file",
+          "sd_file@folder",
+          "bitmap@8x12",
+          "bitmap@8x8",
+          "bitmap@8x5",
+          "valor_ip4"
+        ],
+        "valores":[
+          "define_def",
+          "define_use",
+          "valores_logic",
+          "valores_math",
+          "valores_text",
+          "valores_list",
+          "valores_time",
+          "valores_otros",
+          "valores_pins"
+        ],
+        "operaciones_logic":[
+          "logic_compare@eq",
+          "logic_compare@gt",
+          "logic_operation@and",
+          "logic_operation@or",
+          "logic_negate",
+          "logic_ternary"
+        ],
+        "operaciones_math":[
+          "math_arithmetic@plus",
+          "math_arithmetic@times",
+          "math_single1@neg",
+          "math_single2@sqr",
+          "math_trig@sin",
+          "math_number_property@par",
+          "math_round",
+          "math_modulo",
+          "math_atan2",
+          "math_minmax",
+          "math_constrain_v@between"
+        ],
+        "operaciones_text":[
+          "text_isEmpty",
+          "text_length",
+          "text_join@cast",
+          "text_join@join",
+          "text_charAt",
+          "text_indexOf",
+          "text_getSubstring",
+          "text_changeCase",
+          "text_replace",
+          "lists_split@split",
+          "lists_split@join"
+        ],
+        "operaciones_list":[
+          "lists_isEmpty",
+          "lists_length",
+          "operacion_lista_acceso@get",
+          "operacion_lista_acceso@insert",
+          "operacion_lista_acceso@remove",
+          "lists_indexOf",
+          "operacion_lista_acceso@set",
+          "math_on_list@sum",
+          "operacion_lista_modificacion@sub",
+          "operacion_lista_modificacion@sort",
+          "operacion_lista_modificacion@reverse"
+        ],
+        "operaciones_otros":[
+          "base_map"
+        ],
+        "operaciones":[
+          "operaciones_logic",
+          "operaciones_math",
+          "operaciones_text",
+          "operaciones_list",
+          "operaciones_otros"
+        ],
+        "sensores_entorno":[
+          "ultrasonic_setup",
+          "ultrasonic",
+          "#event_ultrasonic",
+          "io_analog_sensor@ldr",
+          "io_analog_sensor@ldr_analog",
+          "#event_ldr",
+          "#event_ldr_analog",
+          "io_analog_sensor@pir",
+          "#event_pir",
+          "io_analog_sensor@ir",
+          "io_ir_hex",
+          "io_analog_sensor@line",
+          "io_analog_sensor@sound",
+          "io_analog_sensor@sound_analog",
+          "io_hall_digital",
+          "io_hall_analog",
+          "io_flame_digital",
+          "io_flame_analog"],
+        "sensores_clima":[
+          "io_analog_sensor@soil",
+          "io_analog_sensor@soil_analog",
+          "io_analog_sensor@water",
+          "io_analog_sensor@rain",
+          "io_analog_sensor@rain_analog",
+          "io_analog_sensor@air",
+          "io_analog_sensor@air_alcohol",
+          "io_analog_sensor@uv",
+          "io_i2c_sensor@temp",
+          "io_i2c_sensor@hum",
+          "io_i2c_sensor@pres"],
+        "sensores_movimiento":[
+          "speed",
+          "io_i2c_sensor@accel",
+          "io_i2c_sensor@gyro",
+          "#io_i2c_sensor@magnet"],
+        "sensores_botones":[
+          "io_touch",
+          "io_potentiometer",
+          "joystick_setup",
+          "joystick_axis",
+          "joystick_push",
+          "#event_joystick_axis_change",
+          "#event_joystick_axis_limit",
+          "keypad_setup",
+          "keypad",
+          "event_keypad",
+          "remote_setup",
+          "remote_setup_custom",
+          "event_remote",
+          "lcd_shield_btn"],
+        "sensores_otros":[
+          "time_millis",
+          "sensores_otros_sin_millis"],
+        "sensores_otros_sin_millis":[
+          "#color_setup",
+          "#color",
+          "rfid_setup",
+          "rfid",
+          "event_rfid",
+          "clock_setup",
+          "clock_get",
+          "clock_set"],
+        "sensores":[
+          "time_millis",
+          "sensores_entorno",
+          "sensores_clima",
+          "sensores_movimiento",
+          "sensores_botones",
+          "sensores_otros_sin_millis"],
+        "actuadores_diodos":[
+          "io_switch@led",
+          "io_led_rgb",
+          "io_laser_emit",
+          "io_switch@buzzer"],
+        "actuadores_motores":[
+          "servo",
+          "io_switch@servo",
+          "io_switch@motordc",
+          "h_bridge_setup",
+          "h_bridge",
+          "perfil_pid_setup",
+          "#stepper_setup",
+          "#stepper_step"],
+        "actuadores_lcd":[
+          "builtin_led_matrix_draw",
+          "builtin_led_matrix_clear",
+          "led_matrix_setup",
+          "led_matrix_write",
+          "led_matrix_draw",
+          "led_matrix_set",
+          "led_matrix_clear",
+          "lcd_setup",
+          "lcd",
+          "lcd_draw",
+          "lcd_move",
+          "lcd_shield",
+          "lcd_clear",
+          "lcd_shield_clear"],
+        "actuadores_otros":[
+          "io_switch@rele"],
+        "actuadores":[
+          "io_builtin_led_on",
+          "io_builtin_led_off",
+          "actuadores_diodos",
+          "actuadores_motores",
+          "actuadores_lcd",
+          "actuadores_otros"],
+        "comm":[
+          "serial_print_noinit",
+          "comm_sd",
+          "comm_bt",
+          "comm_wifi",
+          "comm_spi"],
+        "comm_sd":[
+          "sd_setup",
+          "sd_file_access@readFile",
+          "sd_file_access@writeFile",
+          "sd_file_access@createFile",
+          "sd_file_access@removeFile",
+          "sd_file_access@existsFile",
+          "sd_file_access@copyFile",
+          "sd_file_access@moveFile",
+          "sd_file_access@renameFile",
+          "sd_file_access@createDir",
+          "sd_file_access@removeDir",
+          "sd_file_access@existsDir",
+          "sd_file_access@copyDir",
+          "sd_file_access@moveDir",
+          "sd_file_access@renameDir",
+          "sd_ls@files",
+          "sd_ls@folders",
+          "sd_ls@both"],
+        "comm_bt":[
+          "bt_setup",
+          "bt_read",
+          "bt_write",
+          "builtin_ble_setup",
+          "builtin_ble_poll",
+          "builtin_ble_read",
+          "builtin_ble_write",
+          "event_builtin_ble_recv@msg",
+          "event_builtin_ble_genericRecv@msg"],
+        "comm_wifi":[
+          "builtin_wifi_setup",
+          "builtin_wifi_status",
+          "#builtin_wifi_runAp",
+          "#builtin_wifi_connectAp",
+          "#builtin_wifi_runServer",
+          "event_builtin_wifi_get",
+          "event_builtin_wifi_genericGet"],
+        "comm_spi":[
+          "#spi_setup",
+          "#spi_transfer",
+          "#spi_transfer_return"
+        ],
+        "comm_otros":[
+          "comm_spi",
+          "serial_print_noinit"
+        ]
+      }
+    }
+  ]
+}
